@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pardhasaradhi Kommu — ECE Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #11111a;
+    --bg3: #18181f;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f97316;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.04);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* GRID BG */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    bottom: -100px;
+    left: 200px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  h1 .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
+  }
+
+  h1 .accent-word {
+    color: var(--accent);
+    -webkit-text-stroke: 0;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0,229,255,0.2);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    overflow-x: auto;
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 180px;
+    padding: 32px 40px;
+    border-right: 1px solid var(--border);
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.3s; }
+  .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 60px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 60px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+
+  .about-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .skill-chip {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    margin: 4px;
+    transition: all 0.2s;
+  }
+
+  .skill-chip:hover {
+    background: rgba(0,229,255,0.15);
+    transform: translateY(-1px);
+  }
+
+  .skill-chip.purple {
+    background: rgba(124,58,237,0.07);
+    border-color: rgba(124,58,237,0.2);
+    color: #a78bfa;
+  }
+
+  .skill-chip.orange {
+    background: rgba(249,115,22,0.07);
+    border-color: rgba(249,115,22,0.2);
+    color: #fb923c;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg2); }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 64px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,255,0.4);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .timeline-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg3);
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  .timeline-org {
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-content {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .achievement-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .achievement-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .achievement-list li::before {
+    content: '⚡';
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .achievement-list li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* PROJECTS / SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(0,229,255,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .skill-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* EDUCATION */
+  #education { background: var(--bg2); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(0,229,255,0.05) 0%, transparent 70%);
+  }
+
+  .edu-card:hover {
+    border-color: rgba(0,229,255,0.2);
+    transform: translateY(-4px);
+  }
+
+  .edu-degree {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .edu-institution {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .edu-period {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: all 0.3s;
+    background: var(--card);
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,229,255,0.1);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    h1 { font-size: 44px; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">PK_PORTFOLIO</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>
+      Pardha<br/>
+      <span class="line2">saradhi</span><br/>
+      <span class="accent-word">Kommu</span>
+    </h1>
+    <p class="hero-desc">ECE Student & Embedded Systems Engineer specializing in <strong style="color:var(--text)">Secure IoT</strong>, <strong style="color:var(--text)">FPGA Prototyping</strong>, and <strong style="color:var(--text)">Production-Ready Hardware</strong>. Building systems that are secure, scalable, and fault-tolerant.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Work →</a>
+      <a href="mailto:pardhasaradhikommu@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">15%</div>
+    <div class="stat-label">System Efficiency Improved</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30%</div>
+    <div class="stat-label">Power Reduction Achieved</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Signal Integrity Issues Resolved</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20%</div>
+    <div class="stat-label">Validation Cycles Reduced</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2>Production-Ready<br/><span style="color:var(--muted)">Engineering Mindset</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a results-driven <strong>Electronics & Communication Engineering</strong> student at GVP College, Visakhapatnam. My engineering philosophy centers on "Production-Ready" thinking — designing systems that aren't just prototypes, but <strong>secure, scalable, and fault-tolerant</strong>.</p>
+      <p>With hands-on experience at <strong>AMTZ (Andhra Pradesh MedTech Zone)</strong> and the MSME-CITD workshop, I've contributed to real-world medical device development and industrial IoT deployments that bridge theory and hardware reliability.</p>
+      <p>Passionate about advancing indigenous technology and high-reliability electronics — focused on Industry 5.0 and the future of embedded systems.</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="about-card" style="margin-bottom:20px">
+        <h3>Hardware Stack</h3>
+        <div>
+          <span class="skill-chip">KiCad PCB Design</span>
+          <span class="skill-chip">FPGA / Verilog HDL</span>
+          <span class="skill-chip">UART / I2C</span>
+          <span class="skill-chip">SMT Soldering</span>
+          <span class="skill-chip">Proteus</span>
+          <span class="skill-chip">Multisim</span>
+        </div>
+      </div>
+      <div class="about-card" style="margin-bottom:20px">
+        <h3>IoT & Software</h3>
+        <div>
+          <span class="skill-chip purple">ESP32</span>
+          <span class="skill-chip purple">MQTT over TLS</span>
+          <span class="skill-chip purple">ArduinoOTA</span>
+          <span class="skill-chip purple">Raspberry Pi</span>
+          <span class="skill-chip purple">mDNS</span>
+          <span class="skill-chip purple">SSH / VNC</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Development</h3>
+        <div>
+          <span class="skill-chip orange">Embedded C</span>
+          <span class="skill-chip orange">Python</span>
+          <span class="skill-chip orange">Unity AR</span>
+          <span class="skill-chip orange">Vuforia SDK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Where I've <br/><span style="color:var(--muted)">Made Impact</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-role">Industrial IoT Implementation</div>
+        <div class="timeline-date">Jan 2026 – Mar 2026</div>
+      </div>
+      <div class="timeline-org">MSME - Central Institute of Tool Design (CITD) · Visakhapatnam</div>
+      <div class="timeline-content">
+        <p>An intensive technical residency focused on practical implementation of scalable and secure Industrial IoT architectures, emphasizing fault tolerance and remote manageability.</p>
+        <ul class="achievement-list">
+          <li><strong>Secure Remote Firmware Management:</strong> Implemented ArduinoOTA for wireless firmware flashing, eliminating physical USB dependency.</li>
+          <li><strong>Wi-Fi Resilience Framework:</strong> Designed hardware-based recovery logic using UART credential input to reconfigure ESP32 settings during connectivity failures.</li>
+          <li><strong>Secure Telemetry:</strong> Established encrypted M2M communication via MQTT over TLS (Port 8883) with Mosquitto broker.</li>
+          <li><strong>Network Abstraction:</strong> Configured mDNS-based host discovery ensuring device discoverability in dynamic IP environments.</li>
+          <li><strong>Remote Access:</strong> Leveraged SSH and VNC for secure management of Raspberry Pi 3 and ESP32 field nodes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal" style="transition-delay:0.2s">
+      <div class="timeline-dot" style="border-color:var(--accent2);box-shadow:0 0 12px rgba(124,58,237,0.4)"></div>
+      <div class="timeline-header">
+        <div class="timeline-role">Research & Development Intern</div>
+        <div class="timeline-date">Dec 2023 – May 2024</div>
+      </div>
+      <div class="timeline-org">Andhra Pradesh MedTech Zone (AMTZ) · Visakhapatnam</div>
+      <div class="timeline-content">
+        <p>Contributed to end-to-end development of critical medical and sustainable mobility infrastructure, bridging circuit design theory with production-level hardware reliability.</p>
+        <ul class="achievement-list">
+          <li><strong>High-Precision PCB Design:</strong> Designed multi-layer PCBs for Electrolyte Analyzers and Dental Root Canal Irrigation systems using KiCad under strict medical safety standards.</li>
+          <li><strong>Power Optimization:</strong> Engineered energy management circuits for a Solar Tricycle prototype, achieving <strong>30% power reduction</strong>.</li>
+          <li><strong>Signal Integrity:</strong> Diagnosed and resolved <strong>100%</strong> of EMI/Noise signal integrity issues for high-sensitivity diagnostic equipment.</li>
+          <li><strong>R&D Automation:</strong> Developed automated hardware testing scripts in Proteus and Multisim, reducing validation cycles by <strong>20%</strong>.</li>
+          <li><strong>System Efficiency:</strong> Optimized medical device circuits, improving overall system efficiency by <strong>15%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS / SPECIALIZATIONS -->
+<section id="skills">
+  <div class="section-label">Specializations</div>
+  <h2>What I <br/><span style="color:var(--muted)">Specialize In</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal" style="transition-delay:0.1s">
+      <div class="card-icon">🔌</div>
+      <h3>PCB Design & Fabrication</h3>
+      <p>Multi-layer PCB design using KiCad and Proteus for medical-grade and industrial applications. Hands-on SMT soldering and production prototyping.</p>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.15s">
+      <div class="card-icon">🔒</div>
+      <h3>Secure IoT Architecture</h3>
+      <p>MQTT over TLS, ArduinoOTA with firmware auth, Wi-Fi resilience frameworks, mDNS network abstraction for production-grade deployments.</p>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.2s">
+      <div class="card-icon">⚡</div>
+      <h3>FPGA Prototyping</h3>
+      <p>Hardware description and prototyping using Verilog HDL. Certified in VLSI Design Flow: RTL to GDS for full ASIC-level understanding.</p>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.25s">
+      <div class="card-icon">🛰️</div>
+      <h3>Embedded Systems</h3>
+      <p>ESP32 and Raspberry Pi-based embedded solutions with Embedded C and Python. UART/I2C protocol implementation and hardware interfacing.</p>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.3s">
+      <div class="card-icon">🔬</div>
+      <h3>Signal Integrity & EMI</h3>
+      <p>Diagnosis and resolution of EMI/noise issues in high-sensitivity medical diagnostic equipment. Power-rail tuning and energy optimization.</p>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.35s">
+      <div class="card-icon">🥽</div>
+      <h3>Augmented Reality (AR)</h3>
+      <p>Unity-based AR development with Vuforia SDK. Gesture-controlled IoT interfaces merging physical hardware with immersive digital overlays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic <br/><span style="color:var(--muted)">Foundation</span></h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">B.Tech · Electronics & Communication Engineering</div>
+      <div class="edu-institution">Gayatri Vidya Parishad College for Degree and PG Courses (A)</div>
+      <div class="edu-period">August 2024 – May 2027 · Visakhapatnam</div>
+      <div style="margin-top:20px">
+        <span class="skill-chip">Department of Management Studies</span>
+      </div>
+    </div>
+    <div class="edu-card reveal" style="transition-delay:0.15s">
+      <div class="edu-degree">Diploma · Electronics & Communications Engineering</div>
+      <div class="edu-institution">State Board of Technical Education and Training (SBTET), Andhra Pradesh</div>
+      <div class="edu-period">October 2021 – May 2024 · Andhra Pradesh</div>
+      <div style="margin-top:20px">
+        <span class="skill-chip">Certified: VLSI Design Flow RTL to GDS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label" style="justify-content:center">Contact</div>
+    <h2>Let's Build<br/><span style="color:var(--muted)">Something Real</span></h2>
+    <p style="color:var(--muted);font-size:17px;line-height:1.8">Open to hardware innovation collaborations, embedded systems roles, and Industry 5.0 opportunities. Let's connect and discuss what we can build together.</p>
+    <div class="contact-links">
+      <a href="tel:8367453459" class="contact-link">
+        📱 +91 8367453459
+      </a>
+      <a href="mailto:pardhasaradhikommu@gmail.com" class="contact-link">
+        ✉️ pardhasaradhikommu@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/pardhasaradhi-kommu" target="_blank" class="contact-link">
+        🔗 LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span style="color:var(--accent)">Pardhasaradhi Kommu</span> · ECE Engineer · Visakhapatnam, India · 2026
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation for stats
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1500;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        const values = [15, 30, 100, 20];
+        nums.forEach((n, i) => animateCounter(n, values[i], '%'));
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObserver.observe(statsBar);
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
