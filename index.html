@@ -3,264 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kommu Pardhasaradhi — Embedded Systems, IIoT &amp; Hardware Engineer</title>
-<meta name="description" content="Final-year BTech ECE engineer (2027) specialising in embedded systems, industrial IoT and PCB design. ESP32/STM32 firmware, RS485/Modbus, MQTT, KiCad. Available for internships from January 2027.">
-<meta property="og:title" content="Kommu Pardhasaradhi — Embedded Systems, IIoT &amp; Hardware Engineer">
-<meta property="og:description" content="Final-year BTech ECE (2027). Deployed ESP32 IIoT gateways at Antar IoT; designed multi-layer PCBs for medical devices at AMTZ. Available from January 2027.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://my-portfolio-kappa-ten-31.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2a43'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Kommu Pardhasaradhi","jobTitle":"Embedded Systems / IIoT / Hardware Engineer","email":"mailto:pardhasaradhikommu@gmail.com","telephone":"+91-8367453459","address":{"@type":"PostalAddress","addressLocality":"Visakhapatnam","addressCountry":"IN"},"alumniOf":"Gayatri Vidya Parishad College for Degree and PG Courses","sameAs":["https://www.linkedin.com/in/pardhasaradhi-kommu","https://github.com/pardhasaradhikommu"]}
-</script>
+<title>Pardhasaradhi Kommu — ECE Engineer</title>
+<meta name="description" content="Final-year BTech ECE engineer (2027): embedded systems, industrial IoT and PCB design. Available for internships from January 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0f2a43;--teal:#0e7c7b;--teal-dark:#0a5f5e;--ink:#1c2733;--muted:#5b6b7a;--line:#dde5ec;--bg:#f7f9fb;--card:#ffffff;--chip:#eef4f7}
+:root{--bg:#080810;--bg2:#0e0e18;--accent:#00e5ff;--accent2:#7c3aed;--accent3:#f97316;--text:#e8e8f4;--muted:#9a9ab5;--border:rgba(255,255,255,.08);--card:rgba(255,255,255,.03)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-a{color:var(--teal-dark);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{font-weight:700;color:var(--navy);font-size:1.05rem}
-.brand span{color:var(--teal)}
-.nav nav{display:flex;gap:20px;flex-wrap:wrap}
-.nav nav a{color:var(--ink);font-size:.95rem;font-weight:500}
-.hero{background:linear-gradient(135deg,var(--navy),#16405f);color:#fff;padding:64px 0 52px}
-.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:600;margin-bottom:18px}
-.hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:10px}
-.hero .role{font-size:1.25rem;color:#bfe3e2;font-weight:600;margin-bottom:16px}
-.hero p{max-width:720px;color:#e6eef4;margin-bottom:26px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-dark);text-decoration:none}
-.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:38px}
-.metric{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px}
-.metric b{display:block;font-size:1.55rem;line-height:1.2}
-.metric span{font-size:.85rem;color:#cfe0ea}
-section{padding:52px 0 8px}
-h2{color:var(--navy);font-size:1.7rem;margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:24px;max-width:760px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px}
-.card h3{color:var(--navy);font-size:1.12rem}
-.meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
-ul{padding-left:20px}
-li{margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(0,229,255,.13) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;opacity:.35}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;backdrop-filter:blur(24px);background:rgba(8,8,16,.85);border-bottom:1px solid var(--border)}
+.logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em;text-decoration:none}
+.logo::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{display:flex;gap:30px;list-style:none;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:12px;font-family:'Space Mono',monospace;letter-spacing:.06em}
+.nav-links a:hover{color:var(--text)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 80px;position:relative}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px)}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(0,229,255,.09),transparent 70%);top:10%;right:0}
+.orb2{width:380px;height:380px;background:radial-gradient(circle,rgba(124,58,237,.1),transparent 70%);bottom:5%;left:10%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(0,229,255,.25);padding:6px 16px;border-radius:100px;margin-bottom:34px;width:fit-content}
+h1{font-family:'Syne',sans-serif;font-size:clamp(50px,7.5vw,100px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.ghost{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25)}
+.hi{color:var(--accent)}
+.hero-sub{margin-top:28px;font-family:'Space Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:.05em;line-height:1.9;max-width:700px;border-left:2px solid var(--accent);padding-left:18px}
+.hero p{max-width:720px;margin-top:24px;color:#c9c9dc}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:11px 22px;border-radius:100px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(0,229,255,.4);color:var(--accent)}
+.btn:hover{background:rgba(0,229,255,.1)}
+.btn-solid{background:var(--accent);color:#04141a;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:46px}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.metric b{display:block;font-family:'Syne',sans-serif;font-size:1.9rem;color:var(--accent)}
+.metric span{font-size:.88rem;color:var(--muted)}
+section{padding:70px 0 10px}
+.kicker{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+h2{font-family:'Syne',sans-serif;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.1;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:16px}
+.card h3{font-family:'Syne',sans-serif;font-size:1.2rem;margin-bottom:4px}
+.meta{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.05em;margin-bottom:12px}
+ul{padding-left:20px}li{margin-bottom:7px;color:#d5d5e6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .grid .card{margin-bottom:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tag{background:var(--chip);color:var(--navy);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600}
-.result{font-weight:700;color:var(--teal-dark)}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.skills .card h3{margin-bottom:10px}
-.avail{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:24px}
-footer{margin-top:56px;background:var(--navy);color:#dbe7ef;padding:44px 0 30px}
-footer h2{color:#fff}
-footer a{color:#9fd8d7}
-.contact{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px}
-.small{font-size:.88rem;color:#9db4c4}
-@media(max-width:640px){.hero h1{font-size:2rem}.nav nav{gap:12px}.hero{padding:44px 0 40px}}
-@media print{header,.btns{display:none}.hero{background:#fff;color:#000}.hero p,.hero .role{color:#333}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);border:1px solid rgba(0,229,255,.3);border-radius:100px;padding:3px 11px}
+.result{color:var(--accent3);font-weight:600}
+footer{padding:80px 0 40px}
+.small{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin-top:34px}
+@media(max-width:640px){nav{padding:16px 20px}.nav-links{gap:16px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <div class="brand">Kommu <span>Pardhasaradhi</span></div>
-    <nav>
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
-      <a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<nav>
+  <a class="logo" href="#">PK.DEV</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+    <li><a href="https://my-portfolio-kappa-ten-31.vercel.app/">Live new theme ↗</a></li>
+  </ul>
+</nav>
 
-<div class="hero">
-  <div class="wrap">
-    <span class="badge">Available for internships from January 2027</span>
-    <h1>Kommu Pardhasaradhi</h1>
-    <div class="role">Embedded Systems · Industrial IoT · Hardware &amp; PCB Design</div>
-    <p>Final-year BTech ECE engineer (graduating 2027) who builds production-ready electronics: ESP32/STM32 firmware, RS485/Modbus and MQTT telemetry for industrial sites, and multi-layer KiCad PCBs for medical devices. Currently in my final semester — project only, no exams, zero backlogs — so I can join full-time from January 2027.</p>
+<div class="wrap">
+  <div class="hero">
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <span class="hero-tag">Available — Internships from Jan 2027</span>
+    <h1><span class="ghost">Pardha</span>saradhi<br><span class="hi">Kommu</span></h1>
+    <div class="hero-sub">FINAL-YEAR BTECH ECE (2027) · EMBEDDED &amp; IIOT INTERN @ ANTAR IOT (MAY–AUG 2026)<br>EX-HARDWARE R&amp;D INTERN @ AMTZ · SECURE IOT · EMBEDDED SYSTEMS · PCB DESIGN</div>
+    <p>Production-ready engineering: ESP32/STM32 firmware, RS485/Modbus and MQTT telemetry for industrial sites, and multi-layer KiCad PCBs for medical devices. Final semester is project only — no exams, zero backlogs — so I can join full-time from January 2027. Remote preferred; open to on-site/hybrid and relocation.</p>
     <div class="btns">
-      <a class="btn btn-primary" href="mailto:pardhasaradhikommu@gmail.com?subject=Internship%20opportunity%20for%20Kommu%20Pardhasaradhi">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/pardhasaradhi-kommu" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/pardhasaradhikommu" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="tel:+918367453459">+91 83674 53459</a>
+      <a class="btn btn-solid" href="mailto:pardhasaradhikommu@gmail.com?subject=Internship%20opportunity%20for%20Kommu%20Pardhasaradhi">EMAIL ME</a>
+      <a class="btn" href="https://www.linkedin.com/in/pardhasaradhi-kommu" target="_blank" rel="noopener">LINKEDIN</a>
+      <a class="btn" href="https://github.com/pardhasaradhikommu" target="_blank" rel="noopener">GITHUB</a>
+      <a class="btn" href="tel:+918367453459">+91 83674 53459</a>
     </div>
     <div class="metrics">
-      <div class="metric"><b>15%</b><span>system efficiency improved at AMTZ</span></div>
-      <div class="metric"><b>30%</b><span>power reduction, Solar Tricycle</span></div>
-      <div class="metric"><b>20%</b><span>hardware validation time reduced</span></div>
-      <div class="metric"><b>300+</b><span>users on offline EduTrack network</span></div>
-      <div class="metric"><b>400+</b><span>users on Automatic Bell System</span></div>
+      <div class="metric"><b>15%</b><span>System efficiency improved</span></div>
+      <div class="metric"><b>30%</b><span>Power reduction achieved</span></div>
+      <div class="metric"><b>20%</b><span>Validation cycles reduced</span></div>
+      <div class="metric"><b>300+</b><span>Users, offline EduTrack</span></div>
+      <div class="metric"><b>400+</b><span>Users, Automatic Bell</span></div>
     </div>
   </div>
+
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>Production-Ready<br>Engineering Mindset</h2>
+    <div class="card">
+      <p>I am a final-year BTech ECE student at Gayatri Vidya Parishad College, Visakhapatnam, and an embedded systems mentor at AvaIntern. My work spans industrial IoT gateways, secure embedded systems and precision PCB design for medical-grade hardware at AMTZ.</p>
+      <p style="margin-top:12px"><b>Looking for:</b> Embedded / Firmware, Hardware &amp; PCB, IoT/IIoT, Electronics R&amp;D, avionics &amp; drone electronics and networking internships from January 2027, with interest in a full-time role after.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker">Experience</div>
+    <h2>Where I&rsquo;ve<br>Made Impact</h2>
+    <div class="card">
+      <h3>Embedded &amp; IIoT Engineering Intern</h3>
+      <div class="meta">MAY 2026 – AUG 2026 · ANTAR IOT, VISAKHAPATNAM</div>
+      <ul>
+        <li>Deployed ESP32 gateways integrating RS485/Modbus sensors, streaming real-time MQTT telemetry over Wi-Fi/4G to cloud dashboards at industrial sites.</li>
+        <li>Debugged RF/EMI and connectivity issues; sensor calibration and loopback testing.</li>
+        <li>Modular enterprise firmware presented to client stakeholders; CII Summit exhibitor with the team.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hardware R&amp;D Intern</h3>
+      <div class="meta">DEC 2023 – MAY 2024 · AMTZ, VISAKHAPATNAM</div>
+      <ul>
+        <li>Multi-layer KiCad PCBs for Electrolyte Analyzer, Dental Irrigation System and Electric Bed — <span class="result">15% efficiency improvement</span>.</li>
+        <li>Solar Tricycle energy-management circuits — <span class="result">30% power reduction</span>.</li>
+        <li>Signal-integrity / EMI resolution on diagnostic equipment; BOM refinement; SMT soldering.</li>
+        <li>Proteus/Multisim validation automation — <span class="result">20% less testing time</span>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Embedded Systems Mentor</h3>
+      <div class="meta">MAY 2026 – PRESENT · AVAINTERN, VISAKHAPATNAM</div>
+      <ul><li>Mentoring peers in embedded systems, hardware–software integration and production-ready IoT architecture.</li></ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="kicker">Projects</div>
+    <h2>Things I&rsquo;ve<br>Built &amp; Shipped</h2>
+    <div class="grid">
+      <div class="card"><h3>SENTINEL-EYE</h3><p>Anti-recording detection with IR/photodiode sensing, LCD/buzzer alerts — <span class="result">95% accuracy</span>.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">Embedded C</span></div>
+        <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/SENTINEL-EYE-Security-System" target="_blank" rel="noopener">GitHub →</a></p></div>
+      <div class="card"><h3>Offline EduTrack Network</h3><p>Internet-free peer-to-peer network for <span class="result">300+ users</span>.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-NOW</span><span class="tag">Raspberry Pi</span></div></div>
+      <div class="card"><h3>Switches in the Air</h3><p>AR gesture appliance control — <span class="result">99.8% command reliability</span>.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">Unity</span><span class="tag">Vuforia</span><span class="tag">Blynk</span></div>
+        <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/Switches-In-The-Air-AR-IoT" target="_blank" rel="noopener">GitHub →</a></p></div>
+      <div class="card"><h3>Automatic Bell System</h3><p>NTP/RTC scheduler for <span class="result">400+ users</span>, 90% manual effort reduced.</p>
+        <div class="tags"><span class="tag">ESP8266</span><span class="tag">NTP</span><span class="tag">DS1307</span></div>
+        <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/Automatic-Bell-LED-Display" target="_blank" rel="noopener">GitHub →</a></p></div>
+      <div class="card"><h3>Water Level Monitoring</h3><p>Offline real-time monitoring and alerts, no cloud required.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-NOW</span></div></div>
+      <div class="card"><h3>Final-Year Major Project</h3><p>Driver-health-aware automotive safety ECU &amp; black box — STM32, ECG DSP, CAN, FreeRTOS logging. In progress.</p>
+        <div class="tags"><span class="tag">STM32</span><span class="tag">CAN</span><span class="tag">FreeRTOS</span></div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">Specializations</div>
+    <h2>What I<br>Specialize In</h2>
+    <div class="grid">
+      <div class="card"><h3>Embedded Systems</h3><p>ESP32, ESP8266, STM32, ATmega328P, Raspberry Pi. Embedded C and Python.</p>
+        <div class="tags"><span class="tag">UART</span><span class="tag">SPI</span><span class="tag">I2C</span><span class="tag">RS485 Modbus</span></div></div>
+      <div class="card"><h3>Secure IoT Architecture</h3><p>MQTT over TLS, ArduinoOTA with password auth, Wi-Fi resilience, mDNS discovery, ESP-NOW.</p>
+        <div class="tags"><span class="tag">MQTT/TLS</span><span class="tag">ArduinoOTA</span><span class="tag">Firebase</span></div></div>
+      <div class="card"><h3>PCB Design &amp; Fabrication</h3><p>Multi-layer KiCad design and DFM for medical and industrial hardware. SMT soldering, bring-up, debugging.</p>
+        <div class="tags"><span class="tag">KiCad</span><span class="tag">Proteus</span><span class="tag">Multisim</span></div></div>
+      <div class="card"><h3>Signal Integrity &amp; EMI</h3><p>Root-cause diagnosis on high-sensitivity diagnostic equipment; power-rail optimisation.</p></div>
+      <div class="card"><h3>FPGA &amp; Verilog</h3><p>Verilog HDL, UART loopback, ultrasonic interfacing. NPTEL VLSI/Verilog certified.</p>
+        <div class="tags"><span class="tag">Verilog</span><span class="tag">RTL to GDS</span></div></div>
+      <div class="card"><h3>AR &amp; Tools</h3><p>Unity/Vuforia gesture interfaces. Linux CLI, Git, VS Code, SSH/VNC.</p>
+        <div class="tags"><span class="tag">Unity AR</span><span class="tag">Linux</span><span class="tag">Git</span></div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="kicker">Education &amp; Training</div>
+    <h2>Academic<br>Foundation</h2>
+    <div class="card"><h3>BTech, Electronics &amp; Communication Engineering</h3>
+      <div class="meta">AUG 2024 – JUN 2027 · GVP COLLEGE, VISAKHAPATNAM · CGPA 8.47/10 · ZERO BACKLOGS</div>
+      <p>Final semester: major project only, no exams.</p></div>
+    <div class="card"><h3>Diploma, ECE</h3>
+      <div class="meta">GOVERNMENT POLYTECHNIC, ANAKAPALLI · 90.54%</div></div>
+    <div class="card"><h3>Workshops &amp; Training</h3>
+      <ul>
+        <li><b>MSME-CITD Industrial IoT Workshop</b> (Jan–Mar 2026): secure ArduinoOTA, Wi-Fi resilience, mDNS, MQTT over TLS/Mosquitto, SSH/VNC.</li>
+        <li><b>FPGA System Design Workshop</b>, GVP College.</li>
+        <li><b>SPARK ESDP</b> entrepreneurship programme, RTIH Visakhapatnam.</li>
+      </ul></div>
+    <div class="card"><h3>Certifications &amp; Achievements</h3>
+      <ul>
+        <li>2nd Prize, Board Rush national symposium (Mar 2026).</li>
+        <li>NPTEL VLSI/Verilog, incl. VLSI Design Flow: RTL to GDS.</li>
+        <li>Enhancing Soft Skills and Personality certification.</li>
+        <li>CII Summit exhibitor with Antar IoT.</li>
+        <li>Languages: Telugu (native), English (professional), Hindi (basic).</li>
+      </ul></div>
+  </section>
+
+  <footer id="contact">
+    <div class="kicker">Contact</div>
+    <h2>Let&rsquo;s Build<br>Something Real</h2>
+    <p style="max-width:700px">Open to core ECE internships from January 2027 — embedded, firmware, hardware/PCB, IoT/IIoT and electronics R&amp;D. Email is fastest; resume available on request.</p>
+    <div class="btns">
+      <a class="btn btn-solid" href="mailto:pardhasaradhikommu@gmail.com">PARDHASARADHIKOMMU@GMAIL.COM</a>
+      <a class="btn" href="tel:+918367453459">+91 83674 53459</a>
+      <a class="btn" href="https://www.linkedin.com/in/pardhasaradhi-kommu" target="_blank" rel="noopener">LINKEDIN</a>
+      <a class="btn" href="https://github.com/pardhasaradhikommu" target="_blank" rel="noopener">GITHUB</a>
+      <a class="btn" href="https://my-portfolio-kappa-ten-31.vercel.app/">LIVE NEW THEME ↗</a>
+    </div>
+    <p class="small">KOMMU PARDHASARADHI · VISAKHAPATNAM, INDIA · BTECH ECE 2027</p>
+  </footer>
 </div>
-
-<section id="about"><div class="wrap">
-  <h2>About</h2>
-  <p class="sub">I am based in Visakhapatnam, Andhra Pradesh, and I work across the full hardware stack — schematic and PCB design, firmware, connectivity, bring-up and field debugging. My experience spans industrial IoT gateways deployed at plant sites and precision PCBs for life-critical medical equipment, so I design for reliability first: secure updates, resilient connectivity and testable hardware.</p>
-  <div class="avail">
-    <h3 style="color:var(--navy);margin-bottom:8px">What I am looking for</h3>
-    <ul>
-      <li><b>Roles:</b> Embedded Systems / Firmware, Hardware &amp; PCB Design, IoT/IIoT, Electronics R&amp;D, avionics &amp; drone electronics, telecom/networking internships — with interest in a full-time role after the internship.</li>
-      <li><b>Availability:</b> From <b>January 2027</b>, full-time. Final semester has only the major project, no exams; zero backlogs.</li>
-      <li><b>Work mode:</b> Remote preferred; open to on-site/hybrid and relocation anywhere in India.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <p class="sub">Industry internships and mentoring, most recent first.</p>
-
-  <div class="card">
-    <h3>Embedded &amp; IIoT Engineering Intern — Antar IoT</h3>
-    <div class="meta">May 2026 – Aug 2026 · Visakhapatnam</div>
-    <ul>
-      <li>Deployed ESP32 gateways integrating <b>RS485/Modbus</b> sensors and streaming real-time telemetry via Wi-Fi/4G (<b>MQTT</b>) to cloud dashboards at industrial sites.</li>
-      <li>Debugged RF/EMI and connectivity issues; performed sensor calibration and loopback testing.</li>
-      <li>Developed modular enterprise firmware and presented it to client stakeholders; exhibited with the team at the CII Summit.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>Hardware R&amp;D Intern — AMTZ (Andhra Pradesh MedTech Zone)</h3>
-    <div class="meta">Dec 2023 – May 2024 · Visakhapatnam</div>
-    <ul>
-      <li>Designed and assembled <b>multi-layer KiCad PCBs</b> for medical-device prototypes — Electrolyte Analyzer, Dental Irrigation System and Electric Bed — improving system efficiency by <span class="result">15%</span>.</li>
-      <li>Engineered energy-management circuits for a Solar Tricycle prototype, achieving a <span class="result">30% reduction</span> in power consumption.</li>
-      <li>Diagnosed and resolved signal-integrity / EMI issues on high-sensitivity diagnostic equipment; refined BOMs for manufacturability.</li>
-      <li>Automated Proteus/Multisim validation scripts, reducing hardware testing time by <span class="result">20%</span>; hands-on SMT soldering for proof-of-concept prototypes.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>Embedded Systems Mentor — AvaIntern</h3>
-    <div class="meta">May 2026 – Present · Visakhapatnam</div>
-    <ul>
-      <li>Mentoring peers and students in embedded systems development, hardware–software integration and production-ready IoT architecture.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="sub">Selected builds with measured results. Code for three projects is public on GitHub.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>SENTINEL-EYE</h3>
-      <p>Anti-recording detection system using IR/photodiode sensing with LCD and buzzer alerts — <span class="result">95% detection accuracy</span>.</p>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">Embedded C</span><span class="tag">IR / Photodiode</span></div>
-      <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/SENTINEL-EYE-Security-System" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <h3>Offline EduTrack Network</h3>
-      <p>Internet-free peer-to-peer network for classrooms and campuses, serving <span class="result">300+ users</span> without any internet dependency.</p>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-NOW</span><span class="tag">Raspberry Pi</span></div>
-    </div>
-    <div class="card">
-      <h3>Switches in the Air</h3>
-      <p>AR gesture-controlled appliance switching merging Unity/Vuforia overlays with ESP32 hardware — <span class="result">99.8% command reliability</span>.</p>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">Unity</span><span class="tag">Vuforia</span><span class="tag">Blynk</span></div>
-      <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/Switches-In-The-Air-AR-IoT" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <h3>Automatic Bell System</h3>
-      <p>Automated institutional bell scheduler with NTP/RTC timekeeping for <span class="result">400+ users</span>, reducing manual effort by <span class="result">90%</span>.</p>
-      <div class="tags"><span class="tag">ESP8266</span><span class="tag">NTP</span><span class="tag">DS1307 RTC</span></div>
-      <p style="margin-top:12px"><a href="https://github.com/pardhasaradhikommu/Automatic-Bell-LED-Display" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <h3>Water Level Monitoring</h3>
-      <p>Offline real-time water-level monitoring with instant alerts over a peer-to-peer link — no cloud or internet required.</p>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-NOW</span><span class="tag">Sensors</span></div>
-    </div>
-    <div class="card">
-      <h3>Final-Year Major Project (in progress)</h3>
-      <p>Driver-health-aware automotive safety ECU and black box: STM32 nodes, ECG signal processing, CAN bus communication and FreeRTOS-based event logging.</p>
-      <div class="tags"><span class="tag">STM32</span><span class="tag">CAN</span><span class="tag">FreeRTOS</span><span class="tag">DSP</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <h2>Technical Skills</h2>
-  <p class="sub">Grouped the way recruiters scan them.</p>
-  <div class="skills">
-    <div class="card"><h3>Microcontrollers &amp; Platforms</h3>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP8266</span><span class="tag">STM32 (ARM Cortex-M)</span><span class="tag">ATmega328P</span><span class="tag">Arduino</span><span class="tag">Raspberry Pi</span></div></div>
-    <div class="card"><h3>Languages</h3>
-      <div class="tags"><span class="tag">Embedded C</span><span class="tag">Python</span><span class="tag">Verilog HDL</span><span class="tag">HTML / CSS / JS</span></div></div>
-    <div class="card"><h3>Protocols &amp; Connectivity</h3>
-      <div class="tags"><span class="tag">UART</span><span class="tag">SPI</span><span class="tag">I2C</span><span class="tag">RS485 Modbus RTU</span><span class="tag">MQTT over TLS</span><span class="tag">ESP-NOW</span><span class="tag">Wi-Fi</span><span class="tag">ArduinoOTA</span><span class="tag">mDNS</span></div></div>
-    <div class="card"><h3>Hardware &amp; PCB</h3>
-      <div class="tags"><span class="tag">KiCad multi-layer PCB</span><span class="tag">DFM</span><span class="tag">Proteus</span><span class="tag">Multisim</span><span class="tag">SMT soldering</span><span class="tag">Signal integrity / EMI</span><span class="tag">Hardware bring-up</span><span class="tag">Oscilloscope</span></div></div>
-    <div class="card"><h3>Tools &amp; Software</h3>
-      <div class="tags"><span class="tag">Linux CLI</span><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Firebase</span><span class="tag">Unity / Vuforia AR</span><span class="tag">SSH / VNC</span></div></div>
-    <div class="card"><h3>Languages Spoken</h3>
-      <div class="tags"><span class="tag">Telugu (native)</span><span class="tag">English (professional)</span><span class="tag">Hindi (basic)</span></div></div>
-  </div>
-</div></section>
-
-<section id="education"><div class="wrap">
-  <h2>Education</h2>
-  <p class="sub">Electronics and Communication Engineering throughout, with zero backlogs.</p>
-  <div class="card">
-    <h3>BTech, Electronics &amp; Communication Engineering</h3>
-    <div class="meta">Gayatri Vidya Parishad College for Degree and PG Courses, Visakhapatnam · Aug 2024 – Jun 2027 · CGPA 8.47/10</div>
-    <p>Final semester: major project only, no exams — available full-time from January 2027.</p>
-  </div>
-  <div class="card">
-    <h3>Diploma, Electronics &amp; Communication Engineering</h3>
-    <div class="meta">Government Polytechnic, Anakapalli · 90.54%</div>
-  </div>
-
-  <h2 style="margin-top:36px">Workshops &amp; Training</h2>
-  <p class="sub">Structured training, separate from work experience.</p>
-  <div class="card">
-    <h3>MSME-CITD Industrial IoT Workshop</h3>
-    <div class="meta">Jan – Mar 2026 · Visakhapatnam</div>
-    <ul>
-      <li>Secure ArduinoOTA firmware updates with password authentication, eliminating physical USB dependency in field deployments.</li>
-      <li>Wi-Fi resilience framework with UART-based credential recovery; mDNS host discovery in dynamic-IP environments.</li>
-      <li>Encrypted telemetry via MQTT over TLS (port 8883) with a Mosquitto broker; SSH/VNC remote access for Raspberry Pi and ESP32 field nodes.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>FPGA System Design Workshop — GVP College</h3>
-    <div class="meta">UART loopback and ultrasonic sensor interfacing in Verilog HDL</div>
-  </div>
-  <div class="card">
-    <h3>SPARK ESDP Entrepreneurship Programme</h3>
-    <div class="meta">RTIH, Visakhapatnam</div>
-  </div>
-
-  <h2 style="margin-top:36px">Certifications &amp; Achievements</h2>
-  <p class="sub">Verified credentials and recognition.</p>
-  <div class="card">
-    <ul>
-      <li><b>2nd Prize, Board Rush</b> — national symposium, March 2026.</li>
-      <li><b>NPTEL certifications</b> in VLSI / Verilog, including VLSI Design Flow: RTL to GDS.</li>
-      <li><b>Enhancing Soft Skills and Personality</b> — industry certification.</li>
-      <li><b>CII Summit exhibitor</b> with Antar IoT.</li>
-    </ul>
-  </div>
-</div></section>
-
-<footer id="contact"><div class="wrap">
-  <h2>Let&rsquo;s build something real</h2>
-  <p style="max-width:700px">I am open to core ECE internships from January 2027 — embedded systems, firmware, hardware/PCB design, IoT/IIoT and electronics R&amp;D. Email is the fastest way to reach me; I reply promptly and can share my resume on request.</p>
-  <div class="contact">
-    <a class="btn btn-primary" href="mailto:pardhasaradhikommu@gmail.com?subject=Internship%20opportunity%20for%20Kommu%20Pardhasaradhi">pardhasaradhikommu@gmail.com</a>
-    <a class="btn btn-ghost" href="tel:+918367453459">+91 83674 53459</a>
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/pardhasaradhi-kommu" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn btn-ghost" href="https://github.com/pardhasaradhikommu" target="_blank" rel="noopener">GitHub</a>
-  </div>
-  <p class="small">Kommu Pardhasaradhi · Visakhapatnam, India · BTech ECE 2027 · Available from January 2027</p>
-</div></footer>
 </body>
 </html>
